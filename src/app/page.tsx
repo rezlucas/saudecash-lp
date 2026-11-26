@@ -6,7 +6,6 @@ import ProceduresSection from "@/components/ProceduresSection";
 import MobileCTA from "@/components/MobileCTA";
 import MidPageForm from "@/components/MidPageForm";
 import FAQSection from "@/components/FAQSection";
-import FinalCTA from "@/components/FinalCTA";
 import PreFooterCTA from "@/components/PreFooterCTA";
 import Footer from "@/components/Footer";
 
@@ -28,7 +27,6 @@ export default function Home() {
           <HowItWorks />
           <MidPageForm />
           <FAQSection />
-          <FinalCTA />
           <PreFooterCTA />
         </main>
         <Footer />

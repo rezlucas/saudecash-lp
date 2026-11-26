@@ -1,0 +1,184 @@
+/* Formulário de lead SaúdeCash (prefixo hssc-). Cores ajustadas para a marca do site. */
+.hssc-wrap {
+  --hssc-ink: #0f172a;
+  --hssc-muted: #64748b;
+  --hssc-placeholder: #94a3b8;
+  --hssc-line: #e2e8f0;
+  --hssc-line-hover: #cbd5e1;
+  --hssc-focus: #005fb9;
+  --hssc-focus-ring: rgba(0, 95, 185, 0.15);
+  --hssc-brand: #fbfb2f;
+  --hssc-brand-ink: #003f7a;
+  --hssc-brand-dark: #e8e800;
+  --hssc-error: #c0342a;
+  --hssc-error-bg: #fffafa;
+  --hssc-error-ring: rgba(192, 52, 42, 0.12);
+  width: 100%;
+  font-family: inherit;
+  color: var(--hssc-ink);
+}
+
+.hssc-form { display: flex; flex-direction: column; gap: 12px; }
+
+/* Dois campos por linha quando o próprio formulário tem largura suficiente */
+.hssc-wrap { container-type: inline-size; }
+.hssc-row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@container (min-width: 440px) {
+  .hssc-row { grid-template-columns: 1fr 1fr; }
+}
+
+.hssc-field { display: flex; flex-direction: column; min-width: 0; }
+
+.hssc-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+
+.hssc-req { color: var(--hssc-error); margin-left: 2px; }
+
+.hssc-field input[type="text"],
+.hssc-field input[type="tel"],
+.hssc-field input[type="email"],
+.hssc-field select {
+  width: 100%;
+  height: 46px;
+  border: 1px solid var(--hssc-line);
+  background-color: #fff;
+  color: var(--hssc-ink);
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 16px; /* 16px evita zoom automático no iOS */
+  font-family: inherit;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+@media (min-width: 768px) {
+  .hssc-field input[type="text"],
+  .hssc-field input[type="tel"],
+  .hssc-field input[type="email"],
+  .hssc-field select { font-size: 15px; }
+}
+
+.hssc-field input:hover,
+.hssc-field select:hover { border-color: var(--hssc-line-hover); }
+
+.hssc-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5l5 5 5-5' stroke='%2364748b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 14px 14px;
+  cursor: pointer;
+}
+/* "Selecione..." com cor de placeholder enquanto nada foi escolhido */
+.hssc-field select.hssc-empty { color: var(--hssc-placeholder); }
+.hssc-field select option { color: var(--hssc-ink); }
+
+.hssc-field input::placeholder { color: var(--hssc-placeholder); }
+
+.hssc-field input:focus,
+.hssc-field select:focus {
+  outline: none;
+  border-color: var(--hssc-focus);
+  box-shadow: 0 0 0 3px var(--hssc-focus-ring);
+}
+
+.hssc-field input.hssc-field--invalid,
+.hssc-field select.hssc-field--invalid {
+  border-color: var(--hssc-error);
+  background-color: var(--hssc-error-bg);
+}
+
+.hssc-field input.hssc-field--invalid:focus,
+.hssc-field select.hssc-field--invalid:focus {
+  box-shadow: 0 0 0 3px var(--hssc-error-ring);
+}
+
+/* Telefone: DDI e número dentro de uma única caixa */
+.hssc-phone-group {
+  display: flex;
+  align-items: stretch;
+  height: 46px;
+  border: 1px solid var(--hssc-line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.hssc-phone-group:hover { border-color: var(--hssc-line-hover); }
+.hssc-phone-group:focus-within {
+  border-color: var(--hssc-focus);
+  box-shadow: 0 0 0 3px var(--hssc-focus-ring);
+}
+.hssc-phone-group.hssc-field--invalid {
+  border-color: var(--hssc-error);
+  background-color: var(--hssc-error-bg);
+}
+.hssc-phone-group.hssc-field--invalid:focus-within { box-shadow: 0 0 0 3px var(--hssc-error-ring); }
+.hssc-ddi {
+  display: flex; align-items: center;
+  padding: 0 12px;
+  background: #f8fafc;
+  border-right: 1px solid var(--hssc-line);
+  color: var(--hssc-muted);
+  font-size: 14px; font-weight: 600;
+  white-space: nowrap;
+}
+.hssc-field .hssc-phone-group input[type="tel"] {
+  flex: 1; min-width: 0; height: 100%;
+  border: 0; border-radius: 0; box-shadow: none;
+  background: transparent;
+}
+.hssc-field .hssc-phone-group input[type="tel"]:focus { box-shadow: none; }
+
+.hssc-error {
+  color: var(--hssc-error);
+  font-size: 12px;
+  font-weight: 500;
+  margin: 4px 0 0;
+}
+
+.hssc-submit {
+  width: 100%;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--hssc-brand);
+  color: var(--hssc-brand-ink);
+  font-size: 16px;
+  font-weight: 800;
+  padding: 15px 32px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 63, 122, 0.12);
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+.hssc-submit:hover:not(:disabled) {
+  background: var(--hssc-brand-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 63, 122, 0.18);
+}
+.hssc-submit:active:not(:disabled) { transform: translateY(0); }
+.hssc-submit:focus-visible { outline: 2px solid var(--hssc-focus); outline-offset: 2px; }
+.hssc-submit:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+
+.hssc-submit-error { color: var(--hssc-error); margin: 0; font-size: 13.5px; }
+
+.hssc-success {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #eef1f6;
+  color: var(--hssc-ink);
+  font-size: 15px;
+}
+.hssc-success h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+.hssc-success p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hssc-wrap * { transition: none !important; }
+}

@@ -53,6 +53,11 @@ export default function RootLayout({
           <img height="1" width="1" style={{ display: "none" }} src="https://www.facebook.com/tr?id=808078045662904&ev=PageView&noscript=1" alt="" />
         </noscript>
 
+        {/* Hotjar Tracking Code for SaúdeCash */}
+        <Script id="hotjar" strategy="afterInteractive">
+          {`(function(h,o,t,j,a,r){h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};h._hjSettings={hjid:6856053,hjsv:6};a=o.getElementsByTagName('head')[0];r=o.createElement('script');r.async=1;r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;a.appendChild(r);})(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');`}
+        </Script>
+
         {/* HubSpot */}
         <Script id="hs-script-loader" src="//js.hs-scripts.com/50999563.js" strategy="afterInteractive" />
       </body>
