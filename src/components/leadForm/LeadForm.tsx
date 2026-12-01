@@ -11,7 +11,11 @@ const HUBSPOT = {
   endpoint: "https://api.hsforms.com/submissions/v3/integration/submit",
 };
 
-const UTM_KEYS = ["utm_source", "utm_content", "utm_campaign", "utm_term", "utm_medium"] as const;
+// Para onde o lead é levado depois de enviar o formulário com sucesso.
+const WHATSAPP_URL =
+  "https://api.whatsapp.com/send?phone=5527996409391&text=Ol%C3%A1%2C%20realizei%20a%20consulta%20e%20quero%20financiar%20meu%20procedimento.%20Pode%20me%20ajudar%3F";
+
+const UTM_KEYS =["utm_source", "utm_content", "utm_campaign", "utm_term", "utm_medium"] as const;
 
 type Values = {
   firstname: string;
@@ -174,6 +178,10 @@ export default function LeadForm() {
       const w = window as unknown as { fbq?: (...args: unknown[]) => void };
       if (typeof w.fbq === "function") w.fbq("track", "Lead");
       setStatus("success");
+      // Pequena pausa para o pixel registrar o Lead antes de sair da página.
+      window.setTimeout(() => {
+        window.location.href = WHATSAPP_URL;
+      }, 800);
     } catch (err) {
       console.error("HubSpot submit error:", err);
       setStatus("error");
@@ -185,7 +193,13 @@ export default function LeadForm() {
       <div className="hssc-wrap">
         <div className="hssc-success" role="status">
           <h3>Formulário enviado</h3>
-          <p>Recebemos seus dados! Em breve entraremos em contato.</p>
+          <p>Recebemos seus dados! Estamos te levando para o WhatsApp…</p>
+          <p style={{ marginTop: 8 }}>
+            Não abriu?{" "}
+            <a href={WHATSAPP_URL} style={{ color: "#005FB9", fontWeight: 700, textDecoration: "underline" }}>
+              Clique aqui para falar no WhatsApp
+            </a>
+          </p>
         </div>
       </div>
     );
